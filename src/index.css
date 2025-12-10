@@ -1,0 +1,77 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    --background: 42 77% 96%;
+    --foreground: 23 11% 33%;
+
+    --card: 42 77% 98%;
+    --card-foreground: 23 11% 33%;
+
+    --popover: 42 77% 98%;
+    --popover-foreground: 23 11% 33%;
+
+    --primary: 23 11% 33%;
+    --primary-foreground: 42 77% 96%;
+
+    --secondary: 42 50% 85%;
+    --secondary-foreground: 23 11% 33%;
+
+    --muted: 42 40% 90%;
+    --muted-foreground: 23 11% 45%;
+
+    --accent: 42 60% 92%;
+    --accent-foreground: 23 11% 33%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 42 77% 96%;
+
+    --border: 42 30% 85%;
+    --input: 42 30% 90%;
+    --ring: 23 11% 33%;
+
+    --radius: 0.5rem;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  * {
+    scroll-snap-stop: normal;
+  }
+}
+
+@layer utilities {
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(60px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .animate-on-scroll {
+    animation: fadeInUp 1s ease-out forwards;
+  }
+}

@@ -12,7 +12,7 @@ export const mockGuides = [
     id: "2",
     title: "Node.js 18 OpenSSL 에러",
     description: "Node.js 18과 구버전 Webpack의 호환성 문제",
-    problem: "Error: error:0308010C:digital envelope routines::unsupported",
+    problem: "Error: error:0308010C:digital envelope 조그routines::unsupported",
     tags: ["Node.js", "Webpack"],
     verified: true,
   },
@@ -166,19 +166,58 @@ export const errorPatterns: ErrorPattern[] = [
         warning: "시간이 좀 걸릴 수 있어요 (1~5분)"
       }
     ]
+  },
+  {
+    id: "python-index-error",
+    patterns: ["IndexError:", "list index out of range"],
+    keywords: ["python", "list", "index", "배열", "인덱스"],
+    category: "Python 에러",
+    difficulty: "초급",
+    explanation: "리스트(배열)에서 존재하지 않는 위치의 값을 가져오려고 할 때 나는 에러예요. 예를 들어 크기가 3인 리스트에서 4번째 값을 가져오려고 하면 이 에러가 나요.",
+    cause: "리스트의 길이보다 큰 인덱스 번호를 사용했거나, 빈 리스트에서 값을 가져오려고 했을 때 발생해요. Python은 0부터 시작하는 점도 주의해야 해요!",
+    steps: [
+      {
+        title: "리스트 길이 확인하기",
+        description: "먼저 리스트에 몇 개의 항목이 있는지 확인하세요.",
+        code: "my_list = [1, 2, 3]\nprint(len(my_list))  # 3이 출력됨\nprint(my_list[3])    # IndexError! (0,1,2만 존재)",
+        warning: "Python은 0부터 시작해요! 길이가 3이면 0, 1, 2번 인덱스만 사용 가능해요."
+      },
+      {
+        title: "인덱스 범위 체크하기",
+        description: "값을 가져오기 전에 인덱스가 유효한지 확인하세요.",
+        code: "my_list = [1, 2, 3]\nindex = 5\n\nif index < len(my_list):\n    print(my_list[index])\nelse:\n    print(\"인덱스가 범위를 벗어났어요!\")"
+      },
+      {
+        title: "for 문으로 안전하게 순회하기",
+        description: "for 문을 사용하면 인덱스 에러 없이 안전하게 순회할 수 있어요.",
+        code: "# 안전한 방법 1: 값만 순회\nfor item in my_list:\n    print(item)\n\n# 안전한 방법 2: 인덱스와 값 함께\nfor i, item in enumerate(my_list):\n    print(f\"인덱스 {i}: {item}\")"
+      }
+    ]
   }
 ];
 
 // 초보자용 용어 사전
 export const glossary: Record<string, string> = {
-  "npm": "Node Package Manager의 약자. JavaScript 라이브러리(도구)를 다운로드하고 관리하는 프로그램이에요. 앱스토어 같은 거라고 생각하면 돼요.",
-  "Node.js": "브라우저 밖에서도 JavaScript를 실행할 수 있게 해주는 프로그램이에요. 서버나 개발 도구를 만들 때 사용해요.",
-  "package.json": "프로젝트에 필요한 라이브러리 목록과 설정이 담긴 파일이에요. 레시피 같은 거예요.",
-  "dependencies": "프로젝트가 작동하는데 꼭 필요한 라이브러리들의 목록이에요. 재료 목록이라고 생각하면 돼요.",
-  "환경변수": "API 키나 데이터베이스 주소처럼 코드에 직접 쓰면 안 되는 비밀 정보를 저장하는 곳이에요.",
+  // Python 기초 용어
+  "리스트": "여러 개의 값을 순서대로 담을 수 있는 상자예요. 예: [1, 2, 3]. 다른 언어에서는 배열이라고도 불러요.",
+  "인덱스": "리스트에서 각 항목의 위치 번호예요. Python은 0부터 시작해요! 첫 번째 항목은 0번이에요.",
+  "변수": "값을 저장하는 이름표예요. x = 5 라고 쓰면 x라는 이름표에 5를 저장하는 거예요.",
+  "들여쓰기": "코드 앞에 스페이스나 탭을 넣는 거예요. Python은 들여쓰기로 코드 블록을 구분해요. 4칸 스페이스를 사용하는 게 표준이에요.",
+  "함수": "특정 작업을 수행하는 코드 덩어리예요. print()나 len() 같은 것들이에요. 직접 만들 수도 있어요!",
+  "for 문": "같은 작업을 여러 번 반복할 때 사용해요. 예: 리스트의 모든 항목을 하나씩 출력하기.",
+  "print": "화면에 글자나 값을 보여주는 함수예요. print('안녕') 하면 안녕이 출력돼요.",
+  "len": "리스트나 문자열의 길이(개수)를 알려주는 함수예요. len([1,2,3])은 3을 반환해요.",
+  "range": "숫자 범위를 만들어주는 함수예요. range(5)는 0, 1, 2, 3, 4를 만들어요.",
+  "문자열": "글자들의 모음이에요. 따옴표로 감싸서 'hello'나 \"world\" 처럼 써요.",
+
+  // 공통 개발 용어
   "터미널": "명령어를 입력해서 컴퓨터와 대화하는 창이에요. Windows에서는 CMD나 PowerShell, Mac에서는 Terminal이라고 불러요.",
-  "import": "다른 파일이나 라이브러리의 코드를 가져와서 사용하는 명령어예요.",
-  "localhost": "내 컴퓨터를 가리키는 주소예요. 개발 중일 때는 localhost:3000 같은 주소로 접속해요.",
+  "에러": "프로그램이 실행되다가 문제가 생기면 나타나는 빨간색 메시지예요. 무엇이 잘못됐는지 알려줘요.",
+  "실행": "작성한 코드를 컴퓨터가 읽고 동작시키는 거예요. Python은 'python 파일이름.py'로 실행해요.",
+  "VS Code": "Visual Studio Code의 줄임말. 코드를 작성하는 프로그램(에디터)이에요. 무료로 쓸 수 있어요.",
+
+  // 웹 개발 관련 (나중에 확장용)
+  "npm": "Node Package Manager의 약자. JavaScript 라이브러리(도구)를 다운로드하고 관리하는 프로그램이에요.",
+  "package.json": "프로젝트에 필요한 라이브러리 목록과 설정이 담긴 파일이에요.",
   "포트": "프로그램이 네트워크에서 사용하는 '문' 같은 거예요. 포트 번호로 어떤 프로그램인지 구분해요.",
-  "빌드": "작성한 코드를 실제로 배포할 수 있는 형태로 변환하는 과정이에요. 요리로 치면 재료를 손질하는 것과 비슷해요.",
 };

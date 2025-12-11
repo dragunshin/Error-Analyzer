@@ -1,10 +1,10 @@
 // MindLogic AI API 유틸리티
 
 const API_KEY = import.meta.env.VITE_OPENAI_API_KEY;
-// 개발 환경에서는 Vite 프록시 사용 (CORS 회피)
+
 const BASE_URL = import.meta.env.DEV
-  ? "/api/ai"  // 개발: Vite 프록시
-  : "https://factchat-cloud.mindlogic.ai/v1/api/openai"; // 프로덕션: 직접 호출
+  ? "/api/ai"  
+  : "https://factchat-cloud.mindlogic.ai/v1/api/openai"; 
 
 interface ChatMessage {
   role: "system" | "user" | "assistant";
@@ -143,7 +143,6 @@ export async function generateSolutionSteps(
 }
 
 // RAG: 유사한 에러 검색 (임베딩 기반)
-// 참고: MindLogic API가 임베딩을 지원하지 않으면 키워드 기반 검색 사용
 export async function findSimilarErrors(
   errorMessage: string,
   allGuides: any[]
@@ -181,6 +180,6 @@ export async function learnFromError(
   solution: string,
   wasHelpful: boolean
 ) {
-  // TODO: 데이터베이스에 저장하여 RAG 학습 데이터로 활용
+
   console.log("학습 데이터:", { errorMessage, solution, wasHelpful });
 }

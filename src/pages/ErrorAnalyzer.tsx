@@ -36,6 +36,31 @@ const ErrorAnalyzer = () => {
   const [aiSteps, setAiSteps] = useState<any[]>([]);
   const [feedback, setFeedback] = useState<"helpful" | "not-helpful" | null>(null);
 
+  // 샘플 에러 예시들 (파이썬 초보자용)
+  const sampleErrors = [
+    {
+      label: "IndexError (리스트)",
+      message: "IndexError: list index out of range\n  File \"main.py\", line 5, in <module>\n    print(my_list[3])"
+    },
+    {
+      label: "NameError (변수)",
+      message: "NameError: name 'x' is not defined\n  File \"main.py\", line 10, in <module>\n    print(x)"
+    },
+    {
+      label: "IndentationError (들여쓰기)",
+      message: "IndentationError: expected an indented block\n  File \"main.py\", line 7\n    print('hello')\n    ^"
+    }
+  ];
+
+  // 샘플 에러 입력
+  const loadSampleError = (message: string) => {
+    setErrorMessage(message);
+    setAnalyzedError(null);
+    setAiSteps([]);
+    setSimilarCases([]);
+    setFeedback(null);
+  };
+
   // 피드백 처리
   const handleFeedback = async (isHelpful: boolean) => {
     setFeedback(isHelpful ? "helpful" : "not-helpful");
@@ -159,6 +184,15 @@ const ErrorAnalyzer = () => {
           </p>
         </div>
 
+        {/* 초보자 가이드 */}
+        <Alert className="mb-6 bg-blue-50 border-blue-200">
+          <HelpCircle className="h-4 w-4 text-blue-600" />
+          <AlertDescription className="text-sm">
+            <strong>처음이신가요?</strong>
+            <span className="ml-2">VS Code나 터미널에 빨간색으로 나온 에러 메시지를 복사(Ctrl+C)해서 위 박스에 붙여넣기(Ctrl+V) 하세요!</span>
+          </AlertDescription>
+        </Alert>
+
         <div className="grid gap-6 lg:grid-cols-3">
           {/* 메인 영역 */}
           <div className="lg:col-span-2 space-y-6">
@@ -177,6 +211,27 @@ const ErrorAnalyzer = () => {
                   onChange={(e) => setErrorMessage(e.target.value)}
                   className="min-h-[120px] font-mono text-sm"
                 />
+
+                {/* 샘플 에러 버튼들 */}
+                {!errorMessage && (
+                  <div className="space-y-2">
+                    <p className="text-sm text-muted-foreground">처음이신가요? 샘플 에러로 체험해보세요:</p>
+                    <div className="flex flex-wrap gap-2">
+                      {sampleErrors.map((sample, index) => (
+                        <Button
+                          key={index}
+                          variant="outline"
+                          size="sm"
+                          onClick={() => loadSampleError(sample.message)}
+                          className="text-xs"
+                        >
+                          {sample.label}
+                        </Button>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
                 <Button
                   onClick={analyzeError}
                   className="w-full"
@@ -418,19 +473,19 @@ const ErrorAnalyzer = () => {
               </CardHeader>
               <CardContent className="space-y-2 text-sm">
                 <p className="text-muted-foreground mb-3">
-                  밑줄 그어진 <GlossaryTerm term="npm">용어</GlossaryTerm>에
+                  밑줄 그어진 <GlossaryTerm term="리스트">용어</GlossaryTerm>에
                   마우스를 올리면 설명이 나와요
                 </p>
                 <div className="space-y-1">
-                  <GlossaryTerm term="npm">• npm</GlossaryTerm>
+                  <GlossaryTerm term="리스트">• 리스트</GlossaryTerm>
                   <br />
-                  <GlossaryTerm term="Node.js">• Node.js</GlossaryTerm>
+                  <GlossaryTerm term="인덱스">• 인덱스</GlossaryTerm>
                   <br />
-                  <GlossaryTerm term="package.json">• package.json</GlossaryTerm>
+                  <GlossaryTerm term="변수">• 변수</GlossaryTerm>
                   <br />
-                  <GlossaryTerm term="dependencies">• dependencies</GlossaryTerm>
+                  <GlossaryTerm term="들여쓰기">• 들여쓰기</GlossaryTerm>
                   <br />
-                  <GlossaryTerm term="환경변수">• 환경변수</GlossaryTerm>
+                  <GlossaryTerm term="터미널">• 터미널</GlossaryTerm>
                 </div>
               </CardContent>
             </Card>

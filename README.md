@@ -29,8 +29,12 @@
 npm install
 
 # 환경변수 설정
-# .env 파일 생성 후 다음 추가:
+# 로컬 개발용 (.env):
 # VITE_OPENAI_API_KEY=your_api_key_here
+#
+# Vercel 배포용 (Environment Variables):
+# MINDLOGIC_API_KEY=your_api_key_here
+# 또는 OPENAI_API_KEY=your_api_key_here
 
 # 개발 서버 실행 (localhost:8080)
 npm run dev

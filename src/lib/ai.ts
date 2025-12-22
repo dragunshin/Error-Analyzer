@@ -1,10 +1,7 @@
 // MindLogic AI API 유틸리티
 
 const API_KEY = import.meta.env.VITE_OPENAI_API_KEY;
-
-const BASE_URL = import.meta.env.DEV
-  ? "/api/ai"  
-  : "https://factchat-cloud.mindlogic.ai/v1/api/openai"; 
+const BASE_URL = "/api/ai";
 
 interface ChatMessage {
   role: "system" | "user" | "assistant";
@@ -17,12 +14,17 @@ async function callAI(
   maxTokens: number = 500
 ): Promise<string> {
   try {
+    const headers: Record<string, string> = {
+      "Content-Type": "application/json"
+    };
+
+    if (API_KEY) {
+      headers["Authorization"] = `Bearer ${API_KEY}`;
+    }
+
     const response = await fetch(`${BASE_URL}/chat/completions`, {
       method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        "Authorization": `Bearer ${API_KEY}`
-      },
+      headers,
       body: JSON.stringify({
         model,
         messages,

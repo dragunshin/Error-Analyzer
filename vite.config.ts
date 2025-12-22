@@ -11,7 +11,7 @@ export default defineConfig({
       '/api/ai': {
         target: 'https://factchat-cloud.mindlogic.ai',
         changeOrigin: true,
-        rewrite: (path) => path.replace(/^\/api\/ai/, '/v1/api/openai'),
+        rewrite: (path) => path.replace(/^\/api\/ai/, '/v1/api/openai/chat/completions'),
         secure: false
       }
     }

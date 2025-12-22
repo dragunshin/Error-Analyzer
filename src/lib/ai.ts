@@ -10,8 +10,8 @@ interface ChatMessage {
 
 async function callAI(
   messages: ChatMessage[],
-  model: string = "sonar-pro",
-  maxTokens: number = 500
+  model: string = "gpt-5.2",
+  maxTokens: number = 2000
 ): Promise<string> {
   try {
     const headers: Record<string, string> = {
@@ -22,7 +22,7 @@ async function callAI(
       headers["Authorization"] = `Bearer ${API_KEY}`;
     }
 
-    const response = await fetch(`${BASE_URL}/chat/completions`, {
+    const response = await fetch(BASE_URL, {
       method: "POST",
       headers,
       body: JSON.stringify({
@@ -43,6 +43,22 @@ async function callAI(
     console.error("AI API 호출 에러:", error);
     throw error;
   }
+}
+
+function extractJson(text: string): string {
+  const cleaned = text
+    .trim()
+    .replace(/^```json\s*/i, "")
+    .replace(/^```\s*/i, "")
+    .replace(/```\s*$/i, "");
+
+  const firstBrace = cleaned.indexOf("{");
+  const lastBrace = cleaned.lastIndexOf("}");
+  if (firstBrace !== -1 && lastBrace !== -1 && lastBrace > firstBrace) {
+    return cleaned.slice(firstBrace, lastBrace + 1);
+  }
+
+  return cleaned;
 }
 
 // 에러 메시지를 초보자가 이해하기 쉽게 설명
@@ -77,7 +93,7 @@ export async function explainError(errorMessage: string): Promise<{
   ]);
 
   try {
-    return JSON.parse(response);
+    return JSON.parse(extractJson(response));
   } catch (e) {
     // JSON 파싱 실패 시 기본값 반환
     return {
@@ -126,10 +142,10 @@ export async function generateSolutionSteps(
   const response = await callAI([
     { role: "system", content: systemPrompt },
     { role: "user", content: userPrompt }
-  ], "sonar-pro", 1000);
+  ], "gpt-5.2", 2000);
 
   try {
-    const parsed = JSON.parse(response);
+    const parsed = JSON.parse(extractJson(response));
     return parsed.steps || [];
   } catch (e) {
     console.error("JSON 파싱 실패:", response);
